@@ -1,0 +1,41 @@
+{
+  "title": "Permanental Stars: Direct-Sum Disproof, Transposition-Edge Classification, and Permutation Isolation (Lean 4)",
+  "description": "Standalone Lean 4.35.0 formalization over Mathlib's Matrix.permanent and doublyStochastic establishing four main results on permanental stars in the Birkhoff polytope Omega_n: (1) direct-sum disproof and minimality: every matrix in Omega_1 and Omega_2 is a star, I_m is a star in every order m (via a finite-sum coupling), and for every n >= 3 the stars S(19/20) and I_{n-2} have a direct sum failing against cycleEdge(1/25) (+) I_{n-3} at t = 1/2 with exact excess 1/200000, refuting Karuppan Chetty and Maria Arulraj (LAA 277, 1998, Theorem 2.1 and Conjecture 4.1) and the sufficiency direction of Cheon and Wanless (LAA 403, 2005, Conjecture 29'); (2) self-contained proof that J_2 (+) [1] is a non-permutation star in Omega_3, independently recovering the disproof of Wang (1979); (3) sharp classification of the Omega_3 transposition edge: S(x) (+) [1] is a star iff x in {0, 1} union [1/16, 15/16] (certified on [1/16, 15/16] by a 172-leaf, 10,320-coefficient integer Bernstein subdivision checker in the Lean kernel with no native_decide), showing starSet 3 is nonconvex; and (4) topological isolation of every permutation matrix in starSet n for every n >= 3, implying starSet n is neither preconnected nor connected and is not star-shaped about any point. Necessity of the block form in Conjecture 4.2 / Conjecture 29' is not tested here. All proofs use only the three standard Lean axioms (propext, Classical.choice, Quot.sound) with zero sorry outside Challenge.lean and zero native_decide.",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Tanaka, Toru",
+      "orcid": "0009-0000-1892-9641"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "permanent",
+    "doubly stochastic matrices",
+    "Birkhoff polytope",
+    "permanental stars",
+    "direct sum counterexample",
+    "Bernstein polynomial certificate",
+    "Wang conjecture",
+    "Cheon-Wanless conjecture"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1016/S0024-3795(97)10036-2",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.laa.2005.02.030",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1080/00029890.1979.11994748",
+      "relation": "cites",
+      "scheme": "doi"
+    }
+  ]
+}

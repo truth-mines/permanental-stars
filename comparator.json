@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PermanentalStars.directSum_disproof",
+    "PermanentalStars.centralBlock_isPermanentalStar",
+    "PermanentalStars.transpositionEdge_classification",
+    "PermanentalStars.topological_isolation"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

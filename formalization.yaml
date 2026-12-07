@@ -1,0 +1,247 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: >-
+    Permanental Stars: Direct-Sum Disproof, Transposition-Edge Classification, and Permutation Isolation
+  description: >-
+    Standalone Lean 4.35.0 formalization over Mathlib's Matrix.permanent and doublyStochastic
+    establishing four theorems on permanental stars in the Birkhoff polytope Omega_n (matrices
+    B in Omega_n such that per((1 - t) B + t A) <= (1 - t) per(B) + t per(A) for all A in Omega_n
+    and all t in [0, 1]):
+    (1) Direct-sum disproof and minimality (directSum_disproof): every matrix in Omega_1 and
+    Omega_2 is a permanental star; the identity I_m is a star in every order m (proved via an
+    elementary finite-sum coupling); and for every n >= 3, S(19/20) in Omega_2 and I_{n-2} in
+    Omega_{n-2} are stars whose direct sum fails against cycleEdge(1/25) (+) I_{n-3} at t = 1/2
+    with exact excess 1/200000. This disproves Karuppan Chetty and Maria Arulraj (Linear Algebra
+    Appl. 277, 1998, Theorem 2.1 and Conjecture 4.1) and the sufficiency direction of Cheon and
+    Wanless (Linear Algebra Appl. 403, 2005, Conjecture 29'), and resolves the direct-sum closure
+    question noted as open for n >= 4 by Divya and Somasundaram (J. Anal. Appl. 20, 2022).
+    (2) Central block star theorem (centralBlock_isPermanentalStar): self-contained proof that
+    J_2 (+) [1] = transpositionEdge(1/2) is a non-permutation permanental star in Omega_3,
+    independently recovering the disproof of Wang (1979) originally established by Karuppan Chetty
+    and Maria Arulraj (1998).
+    (3) Sharp transposition-edge classification in Omega_3 (transpositionEdge_classification): for
+    x in [0, 1], S(x) (+) [1] is a permanental star if and only if x in {0, 1} union [1/16, 15/16].
+    Sufficiency on [1/16, 15/16] is certified by a denominator-cleared integer Bernstein
+    subdivision checker verifying 172 leaves / 10,320 nonnegative coefficients directly in the Lean
+    kernel via decide (no native_decide). In particular, starSet 3 is not convex.
+    (4) Topological isolation in every order n >= 3 (topological_isolation): every permutation
+    matrix is an isolated point of starSet n, so starSet n is neither preconnected nor connected
+    and is not star-shaped about any of its points.
+    Scope disclosure: necessity of the block form in Karuppan Chetty and Maria Arulraj (1998,
+    Conjecture 4.2) / Cheon and Wanless (2005, necessity direction of Conjecture 29') is not
+    tested here. All proofs in Solution.lean and PermanentalStars/ are verified by Lean 4.35.0
+    with zero sorry outside Challenge.lean, zero native_decide, and only the three standard axioms
+    (propext, Classical.choice, Quot.sound).
+  authors:
+    - Toru Tanaka
+  responsible_maintainers:
+    - Toru Tanaka
+  license: MIT
+classification:
+  arxiv:
+    - math.CO
+    - math.CA
+    - math.MG
+  msc2020:
+    - 15A15
+    - 15B51
+    - 52B12
+    - 26B25
+    - 05B20
+sources:
+  - title: >-
+      Permanental Stars: Direct-Sum Disproof, Transposition-Edge Classification, and Permutation Isolation
+    type: original-proof
+    relationship: other
+    note: >-
+      Self-contained Lean 4.35.0 formalization of four theorems on permanental stars: the all-order
+      direct-sum disproof and order-3 minimality (directSum_disproof), the self-contained central
+      block star proof (centralBlock_isPermanentalStar, independently recovering the disproof of
+      Wang 1979), the sharp Omega_3 transposition-edge classification via a kernel-checked 172-leaf
+      integer Bernstein certificate (transpositionEdge_classification), and topological isolation of
+      permutation matrices in every order n >= 3 (topological_isolation). Necessity of the block
+      form in Conjecture 4.2 / Conjecture 29' is not tested here.
+  - title: "Falsity of Wang's conjecture on stars"
+    type: paper
+    id: "https://linkinghub.elsevier.com/retrieve/pii/S0024379597100362"
+    location: >-
+      Linear Algebra and its Applications 277 (1998), 49-56 (Elsevier PII S0024-3795(97)10036-2);
+      Equation (1.1), Theorem 2.1 (pp. 51-52), Equation (2.1), Conjecture 4.1 (p. 56), Conjecture
+      4.2 (p. 56)
+    authors:
+      - C. S. Karuppan Chetty
+      - S. Maria Arulraj
+    relationship: background
+    note: >-
+      First refuted Wang's (1979) conjecture on stars, claimed in Theorem 2.1 that S(x) (+) [1] is
+      a star for all x in [0, 1], conjectured direct-sum closure in Conjecture 4.1, and stated a
+      necessary block-form condition in Conjecture 4.2. Our explicit rational witness (x = 19/20 vs
+      cycleEdge(1/25)) gives mixed-minor expression F = -1/25000 and midpoint excess 1/200000,
+      refuting Theorem 2.1 and Conjecture 4.1; centralBlock_isPermanentalStar independently
+      recovers the falsity of Wang's conjecture at J_2 (+) [1]. Necessity of Conjecture 4.2 is not
+      tested here.
+  - title: "An update on Minc's survey of open problems involving permanents"
+    type: paper
+    id: "doi:10.1016/j.laa.2005.02.030"
+    location: >-
+      Linear Algebra and its Applications 403 (2005), 314-342; p. 330, Equation (31), Conjecture 29
+      and Conjecture 29'
+    authors:
+      - Gi-Sang Cheon
+      - Ian M. Wanless
+    relationship: background
+    note: >-
+      Restates Wang's conjecture (Conjecture 29) and formulates Conjecture 29' as a biconditional
+      characterizing permanental stars as matrices permutation-equivalent to direct sums of an
+      identity matrix and doubly stochastic 2 x 2 blocks. Our directSum_disproof refutes the
+      sufficiency direction of Conjecture 29' for every order n >= 3; necessity of Conjecture 29'
+      is not tested here.
+  - title: "When is the Permanent Function Convex on the Set of Doubly Stochastic Matrices?"
+    type: paper
+    id: "doi:10.1080/00029890.1979.11994748"
+    location: >-
+      American Mathematical Monthly 86 (1979), 119-121
+    authors:
+      - Edward T. H. Wang
+    relationship: background
+    note: >-
+      Introduced the problem of characterizing matrices at which the permanent is convex along
+      chords in Omega_n and conjectured that only permutation matrices have this property for
+      n >= 3. First refuted by Karuppan Chetty and Maria Arulraj (1998); independently recovered
+      here by centralBlock_isPermanentalStar.
+  - title: "Star Matrices: Properties and Conjectures"
+    type: paper
+    location: >-
+      Applied Mathematics E-Notes 7 (2007), 42-49; Section 3, Theorems 3 and 4
+    authors:
+      - S. Maria Arulraj
+      - K. Somasundaram
+    relationship: background
+    note: >-
+      Studies direct sums of star matrices under additional hypotheses on the comparison matrix.
+  - title: "Direct sum of star matrices"
+    type: paper
+    location: >-
+      Journal of Analysis and Applications 20 (2022), 69-80; p. 72
+    authors:
+      - K. U. Divya
+      - K. Somasundaram
+    relationship: background
+    note: >-
+      Lists closure of star matrices under direct sums as open for orders n >= 4 and establishes
+      sufficient conditions on comparison matrices. Padding our order-3 witness by I_{n-3} resolves
+      direct-sum closure negatively for every order n >= 3 (including n >= 4).
+status:
+  scope: >-
+    Complete sorry-free Lean 4.35.0 formalization of all four headline theorems in Challenge.lean
+    using only the three standard Lean axioms (propext, Classical.choice, Quot.sound), zero
+    native_decide, and zero decide +kernel. Proves direct-sum disproof and order-3 minimality for
+    every n >= 3, the self-contained central block star theorem for J_2 (+) [1] in Omega_3, the
+    sharp classification of the Omega_3 transposition edge S(x) (+) [1] (x in {0, 1} union
+    [1/16, 15/16]) and nonconvexity of starSet 3, and topological isolation of all permutation
+    matrices (implying disconnectedness and non-star-shapedness of starSet n) for every n >= 3.
+    Necessity of the block-form conjecture (Karuppan Chetty and Maria Arulraj 1998, Conjecture 4.2
+    / necessity direction of Cheon and Wanless 2005, Conjecture 29') is not tested here.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        AI-assisted mathematical proof development (rational witness, finite-sum coupling,
+        172-leaf integer Bernstein subdivision certificate, and cycle-curvature isolation proof),
+        Lean 4.35.0 formalization over Mathlib, and standalone Palomar module-system packaging
+        under human supervision by Toru Tanaka. Separate automated checks performed the dated
+        prior-art search, citation checks, statement-fidelity audit, and repository hygiene audit.
+  notes: >-
+    Agentic LLM workflows assisted with discovering the proofs, constructing the 172-leaf integer
+    Bernstein certificate, formalizing all modules in Lean 4.35.0 over Mathlib, and packaging this
+    standalone Palomar Comparator repository under human supervision by Toru Tanaka. Lean's kernel
+    (Lean 4.35.0) and Palomar Comparator mechanically verify only the formal Lean proofs, checking
+    that the four theorem declarations in Solution.lean match the types in Challenge.lean using
+    only the three permitted standard axioms (propext, Classical.choice, Quot.sound) with zero
+    sorry and zero native_decide. Prior-art searches, citation resolution, and statement-fidelity
+    audits are separate automated external checks that are not verified by Lean's kernel.
+fidelity:
+  divergences: >-
+    All four headline theorems in Challenge.lean are stated directly over Mathlib's
+    Matrix.permanent, doublyStochastic R (Fin n), Equiv.Perm.permMatrix, Convex, StarConvex,
+    IsOpen, IsPreconnected, and IsConnected without surrogate or proxy definitions. Two minor
+    formalization conventions deserve explicit disclosure:
+    (1) Block direct sums on Fin (m + k): blockDiag A B is defined via
+    (Matrix.fromBlocks A 0 0 B).reindex finSumFinEquiv finSumFinEquiv, and in directSum_disproof
+    the direct sum of orders 2 and n - 2 is reindexed to Fin n via
+    finCongr (Nat.add_sub_of_le (Nat.le_of_succ_le hn)).
+    (2) Topology on Matrix (Fin n) (Fin n) R: IsOpen, IsPreconnected, and IsConnected in
+    topological_isolation use Mathlib's standard product topology on Matrix (Fin n) (Fin n) R
+    (Fin n -> Fin n -> R), which agrees with the Euclidean norm topology on R^(n^2).
+review:
+  status: agent-reviewed
+  reviewers:
+    - "Separate automated statement-fidelity, literature-search, and repository hygiene checks (not kernel-verified)"
+    - "Mechanical Lean 4.35.0 kernel build, axiom check, and Palomar Comparator check on the formal proofs"
+  notes: >-
+    No independent human mathematical peer review has been performed yet; Toru Tanaka supervised
+    the workflow as responsible author and maintainer. Mechanical verification applies only to the
+    formal Lean proofs: Lean 4.35.0 checks all modules in PermanentalStars/ and Solution.lean
+    (including kernel decide verification of all 172 leaves / 10,320 nonnegative integer Bernstein
+    coefficients in BernsteinCert.lean), and Palomar Comparator checks the four theorem
+    declarations listed in comparator.json against Challenge.lean under the permitted standard
+    axioms. Separately, automated external checks inspected statement fidelity, citation
+    resolution, and prior literature; those checks are not verified by Lean's kernel. Dated
+    prior-art searches on 2026-12-04 across 10 public venues (arXiv, OpenAlex, Hexagon Math,
+    Zenodo, Palomar Registry, GitHub repositories, GitHub code, GitHub issues/PRs, upstream
+    PRs/issues, and lefttosolve2/open-math-agents), plus a live Palomar Registry recheck on
+    2026-12-07, identified the primary literature cited above (Wang 1979; Karuppan Chetty and
+    Maria Arulraj 1998; Cheon and Wanless 2005; Maria Arulraj and Somasundaram 2007; Divya and
+    Somasundaram 2022) and found no prior counterexample to direct-sum closure or existing Palomar
+    entry on permanental stars. Coverage limits apply: paywalled or unindexed literature,
+    MathSciNet, zbMATH, and Google Scholar were not exhaustively searched, so mathematical
+    priority outside the searched venues is unknown.
+alignment:
+  namespace: PermanentalStars
+  statements:
+    - source: >-
+        Direct-sum disproof and minimality: all matrices in Omega_1 and Omega_2 are stars, I_m is a
+        star in every order m, and for every n >= 3 direct-sum closure fails with order-3 midpoint
+        excess 1/200000
+      lean: "PermanentalStars.directSum_disproof"
+      module: Challenge
+      status: proved
+      note: >-
+        Refutes Karuppan Chetty and Maria Arulraj (1998) Theorem 2.1 and Conjecture 4.1 and the
+        sufficiency direction of Cheon and Wanless (2005) Conjecture 29' for every order n >= 3.
+    - source: >-
+        Central block star theorem: J_2 (+) [1] = transpositionEdge(1/2) is a non-permutation
+        permanental star in Omega_3
+      lean: "PermanentalStars.centralBlock_isPermanentalStar"
+      module: Challenge
+      status: proved
+      note: >-
+        Self-contained proof independently recovering the disproof of Wang's (1979) conjecture
+        (originally refuted by Karuppan Chetty and Maria Arulraj, 1998).
+    - source: >-
+        Sharp Omega_3 transposition-edge classification: S(x) (+) [1] is a star iff
+        x in {0, 1} union [1/16, 15/16], and starSet 3 is not convex
+      lean: "PermanentalStars.transpositionEdge_classification"
+      module: Challenge
+      status: proved
+      note: >-
+        Sufficiency on [1/16, 15/16] is certified by a 172-leaf, 10,320-coefficient integer
+        Bernstein subdivision checker verified in the Lean kernel via decide (no native_decide).
+    - source: >-
+        Topological isolation of permutation matrices in every order n >= 3: every permutation
+        matrix is an isolated point of starSet n, so starSet n is neither preconnected nor
+        connected and is not star-shaped about any point
+      lean: "PermanentalStars.topological_isolation"
+      module: Challenge
+      status: proved
+      note: >-
+        Proved via exact second-order permanent curvature along supported directed simple cycles
+        in every order n >= 3.
+acknowledgements: "Mathlib and the Lean 4 toolchain (Lean, Lake, Comparator)."
