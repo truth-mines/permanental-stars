@@ -82,9 +82,18 @@ In this formalization:
    simultaneous $(0, 1)$ swap symmetry, boundary ray extension, and `BernsteinCert` to prove
    `transpositionEdge_classification`.
 7. **Topological isolation (`PermanentalStars/TopologicalIsolation.lean`)**: develops the
-   polynomial expansion `t ↦ (B + t • D).permanent`, proves exact second-order curvature at $I_n$,
-   extracts a supported directed simple cycle for every $B \in \Omega_n \setminus \{I_n\}$ to
-   produce a feasible negative-curvature perturbation, and proves `topological_isolation` for every
+   polynomial expansion `t ↦ (B + t • D).permanent` and proves exact negative second-order
+   curvature at $I_n$ for every $k$-cycle direction `cycleDir` ($3 \le k \le n$). While directed
+   simple cycle extraction (`exists_pos_directed_cycle`) applies to every
+   $B \in \Omega_n \setminus \{I_n\}$ throughout the Birkhoff polytope, the negative-curvature
+   disqualification works inside an open neighborhood $U = U_{\mathrm{diag}} \cap U_{\mathrm{curv}}$
+   of $I_n$ where all diagonal entries $B_{ii}$ are strictly positive and the quadratic curvature
+   coefficients for all finitely many cycle directions remain strictly negative by continuity. For
+   any $B \in U \setminus \{I_n\}$, a supported cycle of length $k \ge 3$ directly supplies the
+   feasible negative-curvature direction `cycleDir`, whereas a supported $2$-cycle $\{v_0, v_1\}$
+   is extended by a third vertex $w \notin \{v_0, v_1\}$ (using $n \ge 3$) and uses the
+   sign-reversed three-vertex direction `-cycleDir`. Permutation invariance then transfers
+   isolation from $I_n$ to every permutation matrix, proving `topological_isolation` for every
    $n \ge 3$.
 
 ## Module layout

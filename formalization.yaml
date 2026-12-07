@@ -50,18 +50,6 @@ classification:
     - 26B25
     - 05B20
 sources:
-  - title: >-
-      Permanental Stars: Direct-Sum Disproof, Transposition-Edge Classification, and Permutation Isolation
-    type: original-proof
-    relationship: other
-    note: >-
-      Self-contained Lean 4.35.0 formalization of four theorems on permanental stars: the all-order
-      direct-sum disproof and order-3 minimality (directSum_disproof), the self-contained central
-      block star proof (centralBlock_isPermanentalStar, independently recovering the disproof of
-      Wang 1979), the sharp Omega_3 transposition-edge classification via a kernel-checked 172-leaf
-      integer Bernstein certificate (transpositionEdge_classification), and topological isolation of
-      permutation matrices in every order n >= 3 (topological_isolation). Necessity of the block
-      form in Conjecture 4.2 / Conjecture 29' is not tested here.
   - title: "Falsity of Wang's conjecture on stars"
     type: paper
     id: "https://linkinghub.elsevier.com/retrieve/pii/S0024379597100362"
@@ -72,15 +60,21 @@ sources:
     authors:
       - C. S. Karuppan Chetty
       - S. Maria Arulraj
-    relationship: background
+    relationship: independently-proves
     note: >-
-      First refuted Wang's (1979) conjecture on stars, claimed in Theorem 2.1 that S(x) (+) [1] is
-      a star for all x in [0, 1], conjectured direct-sum closure in Conjecture 4.1, and stated a
-      necessary block-form condition in Conjecture 4.2. Our explicit rational witness (x = 19/20 vs
-      cycleEdge(1/25)) gives mixed-minor expression F = -1/25000 and midpoint excess 1/200000,
-      refuting Theorem 2.1 and Conjecture 4.1; centralBlock_isPermanentalStar independently
-      recovers the falsity of Wang's conjecture at J_2 (+) [1]. Necessity of Conjecture 4.2 is not
-      tested here.
+      Scoped to PermanentalStars.centralBlock_isPermanentalStar: this paper first refuted Wang's
+      (1979) conjecture on permanental stars, and our centralBlock_isPermanentalStar independently
+      proves that J_2 (+) [1] = transpositionEdge(1/2) is a non-permutation permanental star in
+      Omega_3. By contrast, this paper also claimed in Theorem 2.1 that S(x) (+) [1] is a star for
+      all x in [0, 1] and conjectured direct-sum closure in Conjecture 4.1, both of which are
+      refuted by our directSum_disproof (x = 19/20 vs cycleEdge(1/25), mixed-minor expression
+      F = -1/25000, midpoint excess 1/200000, padded to all n >= 3). Our other two contributions
+      (transpositionEdge_classification on [1/16, 15/16] via a 172-leaf kernel-checked Bernstein
+      certificate, and topological_isolation of all permutation matrices for n >= 3) have no prior
+      proof or counterexample found in our dated 10-venue + Palomar Registry searches (2026-12-04
+      and 2026-12-07), though paywalled or unindexed literature outside those venues was not
+      exhaustively searched and priority outside searched venues is unknown. Necessity of
+      Conjecture 4.2 is not tested here.
   - title: "An update on Minc's survey of open problems involving permanents"
     type: paper
     id: "doi:10.1016/j.laa.2005.02.030"
@@ -153,14 +147,20 @@ automation:
   methods:
     - method: agent
       tool_setup: >-
-        AI-assisted mathematical proof development (rational witness, finite-sum coupling,
-        172-leaf integer Bernstein subdivision certificate, and cycle-curvature isolation proof),
-        Lean 4.35.0 formalization over Mathlib, and standalone Palomar module-system packaging
-        under human supervision by Toru Tanaka. Separate automated checks performed the dated
-        prior-art search, citation checks, statement-fidelity audit, and repository hygiene audit.
+        Agentic LLM workflows under human supervision by Toru Tanaka materially contributed to all
+        stages: (1) mathematical proof development (rational witness, finite-sum coupling,
+        172-leaf integer Bernstein subdivision certificate, and cycle-curvature isolation argument)
+        and Lean 4.35.0 formalization over Mathlib (commits 2026-12-04; exact per-commit model
+        identifiers were not logged in git metadata); (2) recorded Claude Opus 5.5 sessions
+        performing blind rederivations of the disproof, central-block theorem, and isolation
+        argument, independent manuscript reviews, and clean-room replay of all 10,320 Bernstein
+        coefficients; and (3) Antigravity agent sessions (Claude Opus 5.5) carrying out standalone
+        Palomar Comparator packaging, dated prior-art searches, citation checks, statement-fidelity
+        audits, and review revisions on 2026-12-07.
   notes: >-
-    Agentic LLM workflows assisted with discovering the proofs, constructing the 172-leaf integer
-    Bernstein certificate, formalizing all modules in Lean 4.35.0 over Mathlib, and packaging this
+    Recorded Claude Opus 5.5 sessions and earlier agentic LLM workflows materially assisted with
+    discovering the proofs, constructing and clean-room checking the 172-leaf integer Bernstein
+    certificate, formalizing all modules in Lean 4.35.0 over Mathlib, and packaging this
     standalone Palomar Comparator repository under human supervision by Toru Tanaka. Lean's kernel
     (Lean 4.35.0) and Palomar Comparator mechanically verify only the formal Lean proofs, checking
     that the four theorem declarations in Solution.lean match the types in Challenge.lean using
